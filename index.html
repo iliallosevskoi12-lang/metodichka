@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Методичка для военно-учебного центра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f0c; --card:rgba(18,28,22,.92);
+    --green:#22c55e; --emerald:#10b981; --mint:#6ee7b7;
+    --gold:#d4a017; --gold-2:#eab308; --teal:#0f766e;
+    --text:#e6f0e6; --muted:#8aa78a; --border:rgba(34,197,94,.18);
+    --font-body:'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-head:'Unbounded', 'Onest', system-ui, sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, monospace;
+    --ease-out-soft:cubic-bezier(.22,.61,.36,1);
+    --ease-out-back:cubic-bezier(.34,1.56,.64,1);
+    --dur-fast:.18s; --dur-med:.3s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  *{
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
+    user-select:none; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none;
+  }
+  button{
+    -webkit-appearance:none; appearance:none; outline:none;
+    border:none; background:none; font-family:inherit; cursor:pointer;
+  }
+  button:focus, button:active, button:hover{ outline:none; }
+  button::-moz-focus-inner{ border:0; }
+  body.editing *{ -webkit-user-select:text !important; user-select:text !important; }
+  body.editing [contenteditable="true"]{
+    outline:2px dashed var(--gold); outline-offset:3px; border-radius:4px; cursor:text;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body); background:var(--bg); color:var(--text);
+    font-size:16px; line-height:1.7; letter-spacing:.1px; min-height:100vh;
+    padding:0 12px 96px; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility; cursor:default;
+  }
+  .bg-anim{
+    position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(34,197,94,.06), transparent 60%),
+      radial-gradient(700px 500px at 85% 20%, rgba(16,185,129,.04), transparent 60%),
+      var(--bg);
+  }
+  .bg-grid{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(34,197,94,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,197,94,.04) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .progress{
+    position:fixed; top:0; left:0; height:3px; width:0;
+    background:linear-gradient(90deg,var(--green),var(--gold),var(--mint));
+    z-index:999; pointer-events:none;
+  }
+  .banner{
+    position:relative; max-width:900px; margin:0 auto 22px;
+    border-radius:0 0 24px 24px; overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.55);
+    background:linear-gradient(135deg,#14532d 0%,#0f766e 55%,#14532d 100%);
+    padding:54px 20px; text-align:center; border-bottom:2px solid var(--gold);
+    animation:bannerIn .5s var(--ease-out-soft) both, bannerZoom .8s var(--ease-out-back) .05s both;
+  }
+  @keyframes bannerIn{ from{opacity:0; transform:translateY(-30px)} to{opacity:1; transform:none} }
+  @keyframes bannerZoom{ 0%{transform:scale(.98)} 100%{transform:scale(1)} }
+  .banner::after{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(400px 150px at 20% 10%, rgba(212,160,23,.12), transparent 70%),
+      radial-gradient(500px 180px at 80% 90%, rgba(16,185,129,.12), transparent 70%);
+    pointer-events:none;
+  }
+  .banner-text{position:relative; z-index:1}
+  .banner-text .small{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:3px; color:#b9d9c2;
+    font-weight:600; text-transform:uppercase; font-variant-numeric:tabular-nums;
+    animation:textInLeft .55s var(--ease-out-soft) .1s both;
+  }
+  .banner-text .big{
+    font-family:var(--font-head); font-size:clamp(2rem,6.5vw,3.2rem);
+    font-weight:900; color:#fff; margin:12px 0 10px; letter-spacing:-1px; line-height:1.05;
+  }
+  .banner-text .sub{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:4px; color:#a9c7b3;
+    font-weight:600; text-transform:uppercase; font-variant-numeric:tabular-nums;
+    animation:textInRight .55s var(--ease-out-soft) .5s both;
+  }
+  .letter{ display:inline-block; opacity:0; transform:translateY(20px) rotate(6deg);
+    animation:letterIn .5s cubic-bezier(.34,1.56,.64,1) forwards; }
+  @keyframes letterIn{ to{opacity:1; transform:none} }
+  @keyframes textInLeft{ from{opacity:0; transform:translateX(-20px)} to{opacity:1; transform:none} }
+  @keyframes textInRight{ from{opacity:0; transform:translateX(20px)} to{opacity:1; transform:none} }
+  @keyframes textInUp{ from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none} }
+  @keyframes textInPop{ 0%{opacity:0; transform:scale(.9) translateY(8px)} 100%{opacity:1; transform:none} }
+  .wrap{max-width:780px; margin:0 auto}
+  h1{
+    font-family:var(--font-head); font-size:clamp(1.3rem,3vw,1.75rem);
+    color:var(--green); text-align:center; margin-bottom:24px; font-weight:800;
+    letter-spacing:-.3px; line-height:1.25;
+    animation:textInPop .5s var(--ease-out-back) .3s both;
+  }
+  h1::after{
+    content:''; display:block; height:1px; width:120px; margin:10px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    transform-origin:center;
+    animation:underlineGrow .7s .6s var(--ease-out-soft) both;
+  }
+  @keyframes underlineGrow{ from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  .main-btn{
+    position:relative; overflow:hidden; display:block; width:100%;
+    padding:18px 22px 18px 28px;
+    background:linear-gradient(135deg,var(--green),var(--teal));
+    color:#04140a; border-radius:16px; font-family:var(--font-body);
+    font-size:14.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    cursor:pointer; margin-bottom:12px; text-align:center;
+    transition:transform var(--dur-fast) var(--ease-out-soft), box-shadow var(--dur-fast) var(--ease-out-soft);
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+    animation:textInPop .5s var(--ease-out-back) both;
+  }
+  .main-btn#lecturesBtn{animation-delay:.2s}
+  .main-btn#kmbBtn{animation-delay:.3s}
+  .main-btn#prizyvBtn{animation-delay:.4s}
+  .main-btn#lawsBtn{animation-delay:.5s}
+  .main-btn#kmbBtn{background:linear-gradient(135deg,#4d7c0f,#2f9e55)}
+  .main-btn#prizyvBtn{background:linear-gradient(135deg,#0f766e,#22c55e)}
+  .main-btn#lawsBtn{background:linear-gradient(135deg,#0d9488,#16a34a)}
+  .main-btn::before{
+    content:''; position:absolute; top:0; left:-80%; width:60%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+    transform:skewX(-20deg); transition:left .4s var(--ease-out-soft); pointer-events:none;
+  }
+  .main-btn::after{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:linear-gradient(180deg,var(--gold),var(--gold-2)); pointer-events:none;
+  }
+  .main-btn:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 10px 24px rgba(0,0,0,.42)}
+  .main-btn:hover::before{left:130%}
+  .main-btn .sub{
+    display:block; font-size:11.5px; font-weight:500; color:#0b2a16;
+    margin-top:4px; opacity:.85; letter-spacing:.3px; text-transform:none;
+  }
+  .window-page{
+    position:fixed; inset:0;
+    background:
+      radial-gradient(700px 350px at 50% -10%, rgba(34,197,94,.07), transparent 60%),
+      var(--bg);
+    z-index:100; overflow-y:auto; padding:24px 14px 32px;
+    opacity:0; pointer-events:none; transform:scale(.98);
+    transition:opacity var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-out-soft), visibility var(--dur-med);
+    visibility:hidden;
+  }
+  .window-page.open{
+    opacity:1; pointer-events:auto; transform:none; visibility:visible;
+    animation:winPop .35s var(--ease-out-back) both;
+  }
+  @keyframes winPop{ 0%{opacity:0; transform:scale(.96) translateY(10px)} 100%{opacity:1; transform:none} }
+  .window-inner{max-width:700px; margin:0 auto}
+  .back-btn{
+    position:sticky; top:10px; z-index:20;
+    display:inline-flex; align-items:center; gap:.4rem;
+    background:rgba(23,35,23,.92); color:#9fb89f;
+    border:1px solid var(--border); border-radius:6px; padding:8px 15px;
+    font-family:var(--font-mono); font-size:12.5px; font-weight:600;
+    letter-spacing:1px; text-transform:uppercase; cursor:pointer; margin-bottom:16px;
+    transition:transform var(--dur-fast) var(--ease-out-soft), color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+    animation:textInLeft .4s var(--ease-out-soft) .05s both;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .back-btn:hover{
+    color:var(--mint); border-color:var(--emerald);
+    background:rgba(34,197,94,.15); transform:translateX(-3px);
+  }
+  .card{
+    position:relative; background:var(--card);
+    border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-top:1px solid rgba(212,160,23,.25);
+    border-radius:20px; padding:28px 28px 28px 32px; overflow:hidden;
+    box-shadow:0 8px 26px rgba(0,0,0,.38);
+    animation:cardIn .4s var(--ease-out-soft) both, cardTilt .5s var(--ease-out-back) .05s both;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none} }
+  @keyframes cardTilt{ 0%{transform:translateY(12px) rotate(-.6deg)} 100%{transform:none} }
+  .card h2{
+    font-family:var(--font-head); color:var(--mint); font-size:1.35rem;
+    margin-bottom:16px; font-weight:800; letter-spacing:-.5px; line-height:1.25;
+    display:flex; align-items:center; gap:.5rem;
+    padding-bottom:10px; border-bottom:1px solid var(--border);
+    animation:textInPop .5s var(--ease-out-back) .05s both;
+  }
+  .card p{
+    margin-bottom:12px; color:var(--text); font-size:16px; line-height:1.75;
+    animation:textInUp .5s var(--ease-out-soft) .1s both;
+  }
+  .card ul, .card ol{ margin:8px 0 16px 24px; }
+  .card li{
+    margin-bottom:6px; font-size:16px; line-height:1.7;
+    transition:color var(--dur-fast), transform var(--dur-fast);
+    animation:textInLeft .45s var(--ease-out-soft) both;
+  }
+  .card li:hover{ color:var(--mint); transform:translateX(3px); }
+  .notice{
+    background:linear-gradient(90deg,rgba(212,160,23,.12),rgba(212,160,23,.04));
+    border-left:3px solid var(--gold); color:#e8dc8f;
+    padding:12px 16px; margin-bottom:18px;
+    font-family:var(--font-mono); font-size:13.5px; font-weight:600;
+    letter-spacing:.3px; text-transform:uppercase; line-height:1.6;
+    border-radius:0;
+    animation:textInLeft .5s var(--ease-out-soft) .06s both;
+  }
+  .sub-btn{
+    position:relative; overflow:hidden; display:block; width:100%;
+    padding:15px 19px 15px 24px; margin-bottom:10px;
+    background:rgba(23,35,23,.85); color:#cfe6d3;
+    border:1px solid rgba(42,68,42,.8); border-radius:8px;
+    font-family:var(--font-body); font-size:15.5px; font-weight:600;
+    letter-spacing:.1px; line-height:1.5; text-align:left; cursor:pointer;
+    transition:transform var(--dur-fast) var(--ease-out-soft), background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+    animation:textInPop .45s var(--ease-out-back) both;
+  }
+  .sub-btn::before{
+    content:''; position:absolute; top:0; left:-80%; width:50%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.1), transparent);
+    transform:skewX(-20deg); transition:left .4s var(--ease-out-soft); pointer-events:none;
+  }
+  .sub-btn::after{
+    content:'→'; position:absolute; right:16px; top:50%;
+    transform:translateY(-50%); color:var(--gold); font-family:var(--font-mono);
+    opacity:.6; transition:transform var(--dur-fast), opacity var(--dur-fast);
+  }
+  .sub-btn:hover{
+    background:linear-gradient(135deg,rgba(31,51,32,.95),rgba(15,42,42,.95));
+    border-color:var(--emerald); color:#fff; transform:translateX(4px);
+    box-shadow:0 4px 14px rgba(0,0,0,.32);
+  }
+  .sub-btn:hover::before{left:140%}
+  .sub-btn:hover::after{transform:translateY(-50%) translateX(4px); opacity:1}
+  .dot{
+    display:inline-block; width:8px; height:8px; background:var(--green);
+    border-radius:50%; margin-right:8px;
+    box-shadow:0 0 0 3px rgba(34,197,94,.15);
+    animation:dotIn .5s var(--ease-out-back) .15s both;
+  }
+  @keyframes dotIn{ from{opacity:0; transform:scale(0)} to{opacity:1; transform:scale(1)} }
+  .kmb-note{
+    margin-top:14px; font-family:var(--font-mono); font-size:11.5px;
+    line-height:1.5; color:var(--muted); letter-spacing:.3px;
+    animation:textInUp .5s var(--ease-out-soft) .3s both;
+  }
+  .score-table{
+    margin:14px 0 18px; border:1px solid var(--border);
+    border-radius:8px; overflow:hidden; font-family:var(--font-mono);
+    font-size:13.5px; animation:textInUp .5s var(--ease-out-soft) .2s both;
+  }
+  .score-row{
+    display:flex; justify-content:space-between; padding:8px 14px;
+    border-bottom:1px solid var(--border); gap:12px;
+  }
+  .score-row:last-child{border-bottom:none}
+  .score-row span:first-child{color:var(--muted)}
+  .score-row span:last-child{color:var(--mint);font-weight:600}
+  .subhead{
+    font-family:var(--font-head); color:var(--mint); font-size:1.1rem;
+    margin:18px 0 10px; font-weight:800;
+    animation:textInUp .5s var(--ease-out-soft) .1s both;
+  }
+  .main-signature{
+    text-align:center; margin-top:28px; font-family:var(--font-mono);
+    font-size:11px; letter-spacing:2px; color:var(--muted); opacity:.65;
+    animation:textInUp .6s var(--ease-out-soft) .6s both;
+  }
+  .author-signature{
+    text-align:center; margin-top:4px; font-family:var(--font-mono);
+    font-size:10px; letter-spacing:1.6px; color:var(--muted); opacity:.5;
+    animation:textInUp .6s var(--ease-out-soft) .7s both;
+  }
+  .disclaimer{
+    max-width:780px; margin:28px auto 0; padding:14px 16px;
+    font-family:var(--font-mono); font-size:10.5px; line-height:1.6;
+    letter-spacing:.2px; color:var(--muted); opacity:.65;
+    text-align:center; border-top:1px solid var(--border);
+    animation:textInUp .7s var(--ease-out-soft) .8s both;
+  }
+  .law-links{ display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+  .law-link{
+    display:flex; align-items:flex-start; gap:12px; padding:14px 16px;
+    background:rgba(23,35,23,.75); border:1px solid rgba(42,68,42,.8);
+    border-left:3px solid var(--emerald); border-radius:10px;
+    color:var(--mint); text-decoration:none; font-size:15px; line-height:1.55;
+    transition:transform var(--dur-fast) var(--ease-out-soft), background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+    animation:textInUp .45s var(--ease-out-soft) both;
+  }
+  .law-link:hover{ background:rgba(31,51,32,.95); border-color:var(--emerald); color:#fff; transform:translateX(5px); }
+  .law-link::after{ content:'↗'; margin-left:auto; color:var(--gold); font-family:var(--font-mono); font-size:14px; opacity:.7; transition:transform var(--dur-fast), opacity var(--dur-fast); }
+  .law-link:hover::after{ transform:translate(3px, -3px); opacity:1; }
+
+  .admin-bar{
+    position:fixed; bottom:14px; right:14px; z-index:900;
+    display:none; gap:8px; align-items:center; padding:10px 12px;
+    background:rgba(18,28,22,.95); border:1px solid var(--gold);
+    border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.5);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  .admin-bar.show{display:flex}
+  .admin-bar button{
+    font-family:var(--font-mono); font-size:11px; font-weight:600;
+    padding:7px 11px; border-radius:6px; cursor:pointer; transition:.15s;
+    letter-spacing:.5px; text-transform:uppercase;
+  }
+  .admin-bar .save-btn{background:var(--emerald); color:#03100a;}
+  .admin-bar .save-btn:hover{background:#34d399;}
+  .admin-bar .reset-btn{background:transparent; color:var(--gold); border:1px solid var(--gold);}
+  .admin-bar .reset-btn:hover{background:rgba(212,160,23,.15);}
+  .admin-bar .exit-btn{background:transparent; color:var(--muted); border:1px solid var(--border);}
+  .admin-bar .exit-btn:hover{color:var(--text);}
+  .admin-bar .status{font-family:var(--font-mono); font-size:10px; color:var(--mint); opacity:.8;}
+
+  .admin-modal{
+    position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:950;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .admin-modal.show{display:flex; animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .admin-modal-content{
+    max-width:380px; width:100%; background:var(--card);
+    border:1px solid var(--gold); border-radius:16px; padding:24px;
+    box-shadow:0 10px 40px rgba(0,0,0,.6);
+  }
+  .admin-modal-content h3{
+    font-family:var(--font-head); color:var(--gold);
+    font-size:1.05rem; margin-bottom:14px; text-align:center;
+  }
+  .admin-modal-content input{
+    width:100%; padding:10px 12px; background:rgba(0,0,0,.35);
+    border:1px solid var(--border); border-radius:8px;
+    color:var(--text); font-family:var(--font-mono); font-size:14px; margin-bottom:10px;
+  }
+  .admin-modal-content input:focus{ outline:none; border-color:var(--emerald); }
+  .admin-modal-btns{ display:flex; gap:8px; }
+  .admin-modal-btns button{
+    flex:1; padding:9px; border-radius:8px;
+    font-family:var(--font-mono); font-size:12px; font-weight:600; cursor:pointer;
+  }
+  .admin-modal-btns .ok{background:var(--emerald); color:#03100a;}
+  .admin-modal-btns .cancel{background:transparent; color:var(--muted); border:1px solid var(--border);}
+  .admin-error{color:#ef4444; font-size:12px; margin-top:8px; text-align:center; min-height:16px;}
+
+  .admin-fab{
+    position:fixed; top:14px; right:14px; z-index:850;
+    width:46px; height:46px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--emerald),var(--teal));
+    color:#03100a; font-size:20px; border-radius:50%;
+    box-shadow:0 6px 20px rgba(0,0,0,.5);
+    cursor:pointer; transition:.2s;
+    opacity:.85;
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .admin-fab:hover{opacity:1; transform:scale(1.08)}
+  .admin-fab.active{background:linear-gradient(135deg,var(--gold),var(--gold-2));}
+
+  .cloud-status{
+    position:fixed; top:10px; right:70px; z-index:800;
+    font-family:var(--font-mono); font-size:10px;
+    padding:4px 8px; border-radius:6px;
+    background:rgba(18,28,22,.9); color:var(--mint);
+    border:1px solid var(--border);
+    opacity:0; transition:opacity .3s; pointer-events:none;
+  }
+  .cloud-status.show{opacity:1}
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+  @media(max-width:600px){
+    .banner{padding:40px 16px}
+    .card{padding:20px 20px 20px 24px}
+    .main-btn{padding:16px 18px 16px 22px; font-size:13.5px; letter-spacing:1px}
+    .card p, .card li{font-size:15.5px}
+    .law-link{font-size:14px; padding:12px 14px}
+    .disclaimer{font-size:9.5px}
+    .admin-fab{width:40px; height:40px; font-size:17px; top:10px; right:10px}
+    .cloud-status{right:60px}
+  }
+</style>
+</head>
+<body>
+
+  <div class="progress" id="progress"></div>
+  <div class="bg-anim"></div>
+  <div class="bg-grid"></div>
+
+  <button class="admin-fab" id="adminFab" title="Вход для администратора">🔐</button>
+  <div class="cloud-status" id="cloudStatus">Загрузка…</div>
+
+  <div class="banner">
+    <div class="banner-text">
+      <div class="small">ВОИНСКАЯ ЧАСТЬ</div>
+      <div class="big" id="bigNumber">№9170174</div>
+      <div class="sub">МЕТОДИЧКА</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Методичка для военно-учебного центра</h1>
+
+    <button class="main-btn" id="lecturesBtn">
+      Лекции
+      <span class="sub">материал для теории</span>
+    </button>
+
+    <button class="main-btn" id="kmbBtn">
+      Курс молодого бойца
+    </button>
+
+    <button class="main-btn" id="prizyvBtn">
+      Порядок проведения призывов на военную службу
+    </button>
+
+    <button class="main-btn" id="lawsBtn">
+      Ссылки на нормативно-правовые акты
+    </button>
+
+    <div class="main-signature">Amazing Online Rose</div>
+    <div class="author-signature">Ivan_Wlasov</div>
+  </div>
+
+  <div class="disclaimer">
+    Указанные сведения касаются только внутриигрового пространства, никак не связаны с реальной жизнью и не имеют юридической силы.
+    Все материалы созданы для использования в компьютерной игре Amazing Online и не являются официальным ресурсом Минобороны РФ.
+  </div>
+
+  <!-- ================== ОКНА ================== -->
+
+  <div class="window-page" id="winList">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winList">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекции</h2>
+        <button class="sub-btn" data-open="win1">Лекция №1 Запреты военнослужащих</button>
+        <button class="sub-btn" data-open="win2">Лекция №2 Основы субординации</button>
+        <button class="sub-btn" data-open="win3">Лекция №3 Основы федерального закона №7 «О Вооружённых Силах и военной службе»</button>
+        <button class="sub-btn" data-open="win4">Лекция №4 Основы федерального закона №3 «О служебных и охраняемых территориях»</button>
+        <button class="sub-btn" data-open="win5">Лекция №5 Правила заступления на пост</button>
+        <button class="sub-btn" data-open="win6">Лекция №6: Правила патрулей</button>
+        <button class="sub-btn" data-open="win7">Лекция №7: Правила докладов в рацию</button>
+        <button class="sub-btn" data-open="win8">Лекция №8: Первая помощь</button>
+        <button class="sub-btn" data-open="win9">Лекция №9: Правила поставок</button>
+        <button class="sub-btn" data-open="win10">Лекция №10: Военная техника</button>
+        <button class="sub-btn" data-open="win11">Лекция №11 Правила задержания</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win1">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win1">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №1 Запреты военнослужащих</h2>
+        <p>Сейчас Вам будет прочитана лекция на тему «Запреты военнослужащих». Сейчас я перечислю Вам основные запреты.</p>
+        <ol>
+          <li>Вам категорически запрещается использование служебной формы, служебного транспорта или оружия в личных целях, не связанных с выполнением служебных обязанностей.</li>
+          <li>Вам запрещается оскорблять других военнослужащих, сотрудников государственных структур и гражданских лиц.</li>
+          <li>Запрещается выпрашивать повышение или должность у руководящего (начальствующего) состава.</li>
+          <li>Вам как военнослужащим запрещено иметь отношения с организациями преступного сообщества (ОПГ).</li>
+          <li>Вам запрещается находиться во время служебного дня во сне вне территории казармы ((AFK разрешено не более 20-ти минут в иных местах)).</li>
+          <li>Вам как военнослужащим запрещается не подчиняться законным приказам, распоряжениям, постановлениям и требованиям должностных лиц, если они не противоречат законодательству. Приказы, требования и распоряжения могут издаваться как в письменной, так и в устной форме.</li>
+          <li>Военнослужащим Воинской части № 9170174 запрещается нарушать законодательные и нормативно-правовые акты.</li>
+          <li>Запрещено проявление любого неадекватного или неподобающего военнослужащему поведения.</li>
+          <li>Запрещено нарушение субординации при общении с коллегами и сотрудниками других организаций; проявление агрессии, злоупотребление нецензурной лексикой при разговоре.</li>
+          <li>Вам запрещено носить женскую форму сотрудником-мужчиной и наоборот.</li>
+          <li>Вам запрещено иметь оружие с какими-либо гравировками и окрасками. Исключение — разрешение от руководства организации.</li>
+          <li>Запрещено использовать рацию для личных разговоров или передачи посторонней информации.</li>
+          <li>Запрещено передвигаться на самокате или велосипеде по территории ВЧ. Исключение — боевая готовность на ВЧ.</li>
+          <li>Вам запрещено появляться в нетрезвом виде на службе и в общественных местах, тем самым позоря честь и достоинство военнослужащего.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win2">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win2">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №2 Основы субординации</h2>
+        <p>Сейчас я прочитаю лекцию на тему — субординация.</p>
+        <p><strong>«Субординация»</strong> — система служебных отношений.</p>
+        <p>Субординация поддерживает в рядах силовых структур порядок и дисциплину. Каждый солдат должен соблюдать субординацию, а именно:</p>
+        <ul>
+          <li>Подчиняться старшим по званию, выполняя приказы в рамках закона.</li>
+          <li>Быть вежливым с любым госслужащим, независимо от звания.</li>
+        </ul>
+        <h3 class="subhead">Как правильно обращаться:</h3>
+        <ul>
+          <li>Сделать воинское приветствие ((/anim 30 или же клавиша 9)).</li>
+          <li>Сказать: «Здравия желаю, товарищ [звание], разрешите обратиться. Обращается [ваше звание] [фамилия]».</li>
+          <li>После команды «обращайтесь» задать вопрос.</li>
+        </ul>
+        <h3 class="subhead">Из строя:</h3>
+        <ul>
+          <li>Дождаться подходящего момента.</li>
+          <li>Сказать: «Товарищ [звание], разрешите обратиться из строя. Обращается [ваше звание] [фамилия]».</li>
+          <li>После разрешения — задать вопрос.</li>
+        </ul>
+        <h3 class="subhead">Уставные слова:</h3>
+        <ul>
+          <li>Подтверждение информации → «Так точно».</li>
+          <li>Отказ в каком-либо действии → «Никак нет».</li>
+          <li>О незнании какой-либо информации → «Не могу знать».</li>
+          <li>Можно → «Разрешите?».</li>
+          <li>Подтверждение выполнения приказа → «Есть!».</li>
+          <li>Воинское приветствие → «Здравия желаю».</li>
+          <li>Обращение к сослуживцам → «Товарищ, разрешите обратиться».</li>
+          <li>Обращение к офицерам → «Товарищ [звание], разрешите обратиться».</li>
+          <li>Извинения за какую-либо ошибку → «Виноват, исправлюсь».</li>
+        </ul>
+        <p>Сейчас я поведал Вам об устройстве субординации и как её применять.</p>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win3">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win3">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №3 Основы федерального закона №7 «О Вооружённых Силах и военной службе»</h2>
+        <p>Здравия желаю, военнослужащие воинской части номер 9170174! Сейчас Вам будет проведена лекция на тему «Основы федерального закона № 7 „О Вооружённых Силах и военной службе“». Начнём со статьи номер 5, а именно «Единоначалие»:</p>
+        <ol>
+          <li>Единоначалием является принцип организации управления, при котором командир (начальник) обладает всей полнотой власти и несёт персональную ответственность за результаты деятельности подчинённого ему коллектива.</li>
+          <li>Законные приказы командиров и начальников являются обязательными для исполнения всеми подчинёнными по службе военнослужащими.</li>
+        </ol>
+        <p>Теперь перейдём к 11-й статье — к составам военнослужащих и воинским званиям:</p>
+        <h3 class="subhead">Составы военнослужащих</h3>
+        <p><strong>Солдаты:</strong> рядовой, ефрейтор.</p>
+        <p><strong>Сержанты и старшины:</strong> младший сержант, сержант, старший сержант, старшина.</p>
+        <p><strong>Прапорщики:</strong> прапорщик, старший прапорщик.</p>
+        <p><strong>Младшие офицеры:</strong> лейтенант, старший лейтенант, капитан.</p>
+        <p><strong>Старшие офицеры:</strong> майор, подполковник, полковник.</p>
+        <p><strong>Высшие офицеры:</strong> генерал-майор, генерал-лейтенант, генерал-полковник.</p>
+        <p>Теперь перейдём к статье 15 «Общие права военнослужащих». Вы как военнослужащие имеете следующие права:</p>
+        <ol>
+          <li>Применять физическую силу, специальные средства в отношении лиц, незаконно проникших на территорию военного объекта либо совершивших противоправные действия на территории такого объекта.</li>
+          <li>Применять физическую силу, специальные средства в отношении лиц, совершивших административные правонарушения либо преступления в отношении военнослужащих и военной службы.</li>
+          <li>Проверять у граждан и должностных лиц документы, удостоверяющие личность, а также документы, подтверждающие право нахождения на территории военного объекта (территории) или в иных зонах, подконтрольных Вооружённым Силам.</li>
+          <li>Требовать от граждан и должностных лиц прекращения противоправных действий, соблюдения пропускного и внутриобъектового режимов на территории военных объектов и в иных зонах, подконтрольных Вооружённым Силам.</li>
+          <li>Применять огнестрельное оружие в целях защиты себя, других лиц, военного имущества от вооружённого нападения.</li>
+        </ol>
+        <p><strong>Наша лекция подошла к концу. Спасибо за внимание.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win4">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win4">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №4 Основы федерального закона №3 «О служебных и охраняемых территориях»</h2>
+        <p>Здравия желаю! Сейчас Вам будет проведена лекция на тему «Основы федерального закона № 3 „О служебных и охраняемых территориях“». Кратко пройдёмся по статьям.</p>
+        <p>Военные объекты и прилегающие к ним территории территориально делятся на красную, жёлтую и зелёную зоны.</p>
+        <p><strong>Жёлтая зона</strong> — зона, нахождение в границах которой разрешено лицам, отдельно указанным в настоящем Федеральном законе, при наличии весомой причины.</p>
+        <p><strong>Красная зона</strong> — зона, в границах которой запрещено нахождение любых посторонних лиц, не указанных в настоящем Федеральном законе, без сопровождения и допуска командования либо сотрудника федеральной службы безопасности.</p>
+        <p><strong>Зелёная зона</strong> — вся остальная территория, не обозначенная как красная или жёлтая, свободная для передвижения любого лица.</p>
+        <h3 class="subhead">Статья 2. Военные объекты</h3>
+        <p>В статье 2 прописано, что есть следующие военные объекты:</p>
+        <ul>
+          <li>Войсковая часть № 9170174;</li>
+          <li>Тяжёлый авианесущий крейсер «Осипов»;</li>
+          <li>Контрольно-пропускной пункт № 1 в/ч 9170174, прилегающая территория и парковка;</li>
+          <li>Контрольно-пропускной пункт № 2 в/ч 9170174, прилегающая территория и акватория, стоянка служебного водного транспорта;</li>
+          <li>Нижегородский военный порт, прилегающая территория и акватория.</li>
+        </ul>
+        <h3 class="subhead">Статья 3. Лица, уполномоченные находиться в жёлтых зонах военных объектов</h3>
+        <p><strong>1.</strong> В жёлтых зонах всех военных объектов уполномочены находиться:</p>
+        <ul>
+          <li>военнослужащие Вооружённых Сил;</li>
+          <li>военнослужащие федеральной службы безопасности;</li>
+          <li>сотрудники полиции — если это необходимо для доставления задержанного военнослужащего командованию части, для задержания лица, совершившего преступление либо административное правонарушение или находящегося в розыске, если выполняются обязанности по охране военного объекта или сопровождению военной колонны либо оказывается содействие в отражении вооружённого нападения на военный объект;</li>
+          <li>сотрудники медицинских и спасательных учреждений — если это необходимо для оказания помощи пострадавшему, находящемуся на территории зоны, либо для ликвидации чрезвычайной ситуации, возникшей на территории военного объекта, или последствий такой ситуации;</li>
+          <li>иные лица, прямо уполномоченные на то другими федеральными законами.</li>
+        </ul>
+        <p><strong>2.</strong> Только в жёлтой зоне войсковой части уполномочены находиться:</p>
+        <ul>
+          <li>лица, осуществляющие пассажирские перевозки (такси), — для доставления пассажира в зону либо передачи заказа, со сроком нахождения в зоне, не превышающим двух минут;</li>
+          <li>лица, ожидающие заранее назначенной встречи с должностными лицами Вооружённых Сил или иными военнослужащими, — для решения вопроса с указанными лицами со сроком нахождения в зоне, не превышающим десяти минут либо до истечения десяти минут, если вопрос не решён;</li>
+          <li>лица, прибывшие в часть для прохождения службы по контракту (по одобренному заявлению), для перевода либо восстановления в звании.</li>
+        </ul>
+        <h3 class="subhead">Статья 4. Лица, уполномоченные находиться в красных зонах военных объектов</h3>
+        <p><strong>1.</strong> В красных зонах всех военных объектов уполномочены находиться:</p>
+        <ul>
+          <li>военнослужащие Вооружённых Сил;</li>
+          <li>военнослужащие федеральной службы безопасности;</li>
+          <li>сотрудники полиции — если это необходимо для доставления задержанного военнослужащего Военной полиции, командованию части, для задержания лица, совершившего преступление либо административное правонарушение или находящегося в розыске; если выполняются обязанности по охране военного объекта или сопровождению военной колонны либо оказывается содействие в отражении вооружённого нападения на военный объект;</li>
+          <li>сотрудники медицинских и спасательных учреждений — если это необходимо для оказания помощи пострадавшему, находящемуся на территории зоны, либо для ликвидации чрезвычайной ситуации, возникшей на территории военного объекта, или последствий такой ситуации;</li>
+          <li>сотрудники государственных организаций — в случае обозначения сотрудником федеральной службы безопасности территории военного объекта как территории места сбора (построения);</li>
+          <li>иные лица, прямо уполномоченные на то другими федеральными законами.</li>
+        </ul>
+        <p><strong>2.</strong> Лица, имеющие право находиться в пределах красной зоны, вправе также находиться в пределах жёлтой зоны по тем же основаниям.</p>
+        <p><strong>3.</strong> При входе в воздушное пространство войсковой части либо авианосца лицо, управляющее воздушным транспортом, обязано уведомить о проникновении по общей волне связи.</p>
+        <p><strong>4.</strong> Все лица, находящиеся на территории военного объекта, обязаны соблюдать внутренний дисциплинарный порядок и следовать указаниям военнослужащих Вооружённых Сил или органов федеральной службы безопасности, ответственных за сопровождение.</p>
+        <h3 class="subhead">Статья 5. Права военнослужащих Вооружённых Сил, федеральной службы безопасности и сотрудников полиции в территориальных зонах военных объектов</h3>
+        <p><strong>1.</strong> Находясь в жёлтой и зелёной зонах, военнослужащие Вооружённых Сил, федеральной службы безопасности и сотрудники полиции не вправе открывать огонь по находящимся на территории лицам, за исключением случаев вооружённого нападения в указанных зонах.</p>
+        <p><strong>2.</strong> В случае обнаружения постороннего лица на территории красной либо жёлтой зоны военнослужащие Вооружённых Сил, федеральной службы безопасности и сотрудники полиции вправе:</p>
+        <ul>
+          <li>остановить постороннее лицо для установления личности, проверки документов и выяснения причины нахождения на территории зоны;</li>
+          <li>в случае незаконного нахождения обнаруженного лица потребовать от него покинуть зону;</li>
+          <li>в случае совершения вооружённого нападения открыть огонь на поражение без предупреждения.</li>
+        </ul>
+        <p><strong>3.</strong> В случае невыполнения законного требования покинуть территорию красной либо жёлтой зоны военнослужащие Вооружённых Сил вправе задержать лицо и передать его в компетентные органы, а военнослужащие федеральной службы безопасности и сотрудники полиции вправе задержать лицо и оформить материалы для привлечения к установленной законом ответственности.</p>
+        <p><strong>4.</strong> Военнослужащие Вооружённых Сил, сотрудники органов внутренних дел и органов федеральной службы безопасности вправе требовать от лиц, находящихся в красной либо жёлтой зоне, предъявления служебных удостоверений для установления законности нахождения лица на территории военного объекта.</p>
+        <p><strong>5.</strong> Военнослужащие Вооружённых Сил, Военной полиции и должностные лица органов внутренних дел, органов федеральной службы безопасности вправе подвергнуть личному досмотру лиц, входящих (проезжающих) на территорию красной зоны любого военного объекта либо выходящих (выезжающих) с неё.</p>
+        <p><strong>6.</strong> Личному досмотру не подвергаются должностные лица органов федеральной службы безопасности.</p>
+        <p><strong>7.</strong> Порядок пропускного режима устанавливается статьёй 32 Федерального закона № 7-ФЗ.</p>
+        <p><strong>На этом наша лекция подошла к концу. Спасибо за внимание.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win5">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win5">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №5 Правила заступления на пост</h2>
+        <p>Сейчас я прочитаю лекцию на тему — посты и правила нахождения на них.</p>
+        <p>У нас есть 4 основных поста.</p>
+        <p><strong>Пост</strong> — это участок местности, где военнослужащие выполняют обязанности по охране порядка и государственного имущества.</p>
+        <h3 class="subhead">Порядок заступления на пост</h3>
+        <ol>
+          <li>Надеть бронежилет.</li>
+          <li>Взять вооружение.</li>
+          <li>Удовлетворить базовые потребности (туалет, гигиена, еда, вода).</li>
+          <li>Включить рацию.</li>
+          <li>После заступления доложить об этом в рацию.</li>
+        </ol>
+        <p><strong>⚠️ При проникновении или нападении немедленно докладывать в рацию!</strong></p>
+        <h3 class="subhead">Инструкция для КПП</h3>
+        <p>Если гражданский или госслужащий ждёт военнослужащего, нужно проверить его наличие в области и уведомить.</p>
+        <p><strong>КПП-1</strong> — лицо ВЧ, постовой не должен вступать в конфликты.</p>
+        <p>При провокациях со стороны гражданских (оскорбления, жесты, отказ покидать зону) — вызвать военную полицию.</p>
+        <p>При визите кого-либо на КПП-1 необходимо:</p>
+        <ul>
+          <li>Поздороваться по уставу: «Здравия желаю, военнослужащий воинской части № 9170174, [звание] [фамилия]».</li>
+          <li>Показать военный билет (не передавая в руки, если требуется).</li>
+          <li>Узнать цель прибытия, проверить удостоверение и автомобиль на наличие запрещённых предметов (все, кроме ФСБ, губернатора и вице-губернатора).</li>
+          <li>Доложить в рацию о прибытии.</li>
+        </ul>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win6">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win6">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №6: Правила патрулей</h2>
+        <p>Сейчас я прочитаю лекцию на тему — правила патрулей.</p>
+        <p><strong>Патруль</strong> — ключевое направление службы, обеспечивающее безопасность граждан и контроль за порядком.</p>
+        <h3 class="subhead">Общие положения</h3>
+        <ul>
+          <li>Соблюдать правила во время патрулирования и докладов в рацию.</li>
+          <li>Обязательно докладывать в рацию перед началом патрулирования.</li>
+          <li>Запрещено выезжать на маршруты «Городской» и «Межгородской» в одиночку в рабочее время.</li>
+          <li>Во время режима КТО патрули — строго от трёх человек.</li>
+          <li>Патруль разрешён исключительно на служебном транспорте «УАЗ-3163 „Patriot“».</li>
+        </ul>
+        <h3 class="subhead">Запреты во время патрулей</h3>
+        <ul>
+          <li>Нарушать правила дорожного движения.</li>
+          <li>Использовать служебный транспорт в личных целях.</li>
+          <li>Выезжать на патруль без доклада в рацию.</li>
+          <li>Патрулировать не по специальному маршруту.</li>
+        </ul>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win7">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win7">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №7: Правила докладов в рацию</h2>
+        <p>Сейчас я прочитаю лекцию на тему — правила докладов в рацию.</p>
+        <p><strong>Рация</strong> — важный инструмент во взаимодействии военнослужащих, где должен соблюдаться порядок и нормы поведения.</p>
+        <h3 class="subhead">Форма подачи докладов в рацию в патруле</h3>
+        <ul>
+          <li>«Докладывает: [звание] [фамилия]. Начал патруль по маршруту „[вид патруля]“. Напарник: [фамилия] (жетоны, если вас несколько)».</li>
+          <li>«Докладывает: [звание] [фамилия]. Продолжаю патруль по маршруту „[вид патруля]“. Напарник: [фамилия] (жетоны, если вас несколько)».</li>
+          <li>«Докладывает: [звание] [фамилия]. Закончил патруль по маршруту „[вид патруля]“. Напарник: [фамилия] (жетоны, если вас несколько)».</li>
+        </ul>
+        <h3 class="subhead">Форма подачи докладов в рацию на посту</h3>
+        <ul>
+          <li>«Докладывает: [звание] [фамилия]. Заступил на пост [название поста]. Состав: [кол-во человек на посту]. Состояние: [стабильное/ЧС]».</li>
+          <li>«Докладывает: [звание] [фамилия]. Нахожусь на посту [название поста]. Состав: [кол-во человек]. Состояние: [стабильное/ЧС]».</li>
+          <li>«Докладывает: [звание] [фамилия]. Покинул пост [название поста]. Состав: [кол-во человек]. Состояние: [стабильное/ЧС]».</li>
+        </ul>
+        <p>Доклады в рацию делаются каждые 10 минут. Погрешность в докладах допустима на время до 3-х минут.</p>
+        <p>Состояние у нас есть стабильное и чрезвычайное.</p>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win8">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win8">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №8: Первая помощь</h2>
+        <p>Сейчас я проведу вам лекцию на тему — первая помощь.</p>
+        <p><strong>ПЕРВАЯ ПОМОЩЬ</strong> — это совокупность простых, целесообразных мер по охране здоровья и жизни пострадавшего от травмы или внезапно заболевшего человека.</p>
+        <p>Первую помощь оказывают на месте происшествия, ещё до прихода врача или до транспортировки пострадавшего в больницу.</p>
+        <h3 class="subhead">Перечень состояний для оказания первой помощи</h3>
+        <ul>
+          <li>Отсутствие сознания.</li>
+          <li>Остановка дыхания и кровообращения.</li>
+          <li>Наружные кровотечения.</li>
+          <li>Инородные тела верхних дыхательных путей.</li>
+          <li>Травмы различных областей тела.</li>
+          <li>Ожоги, эффекты воздействия высоких температур, теплового излучения.</li>
+        </ul>
+        <h3 class="subhead">Алгоритм оказания первой помощи</h3>
+        <ol>
+          <li>Убедиться, что при оказании первой помощи Вам ничего не угрожает, и вы не подвергаете себя опасности.</li>
+          <li>Обеспечить безопасность пострадавшему и окружающим (например, извлечь пострадавшего из горящего автомобиля).</li>
+          <li>Проверить наличие у пострадавшего признаков жизни (пульс, дыхание, реакция зрачков на свет) и сознания. Для оценки сознания необходимо (по возможности) взять пострадавшего за плечи, аккуратно встряхнуть и задать какой-либо вопрос.</li>
+          <li>Вызвать скорую помощь.</li>
+          <li>Оказать неотложную первую помощь. В зависимости от ситуации это может быть: восстановление проходимости дыхательных путей, сердечно-лёгочная реанимация, остановка кровотечения, другие мероприятия.</li>
+          <li>Обеспечить пострадавшему физический и психологический комфорт и дождаться прибытия скорой помощи.</li>
+        </ol>
+        <h3 class="subhead">Зоны оказания первой помощи</h3>
+        <p>Существуют три вида зон оказания первой помощи:</p>
+        <ul>
+          <li><strong>🔴 «Красная зона»</strong> — это опасная зона, зона непосредственного огневого контакта. Высокая вероятность возникновения дополнительных потерь и выхода из строя личного состава. (Разрешается использовать кровоостанавливающий жгут).</li>
+          <li><strong>🟡 «Жёлтая зона»</strong> — это зона относительной безопасности. Временное укрытие (объекты техники, фортификационные сооружения, складки местности, строения и т. д.). Сохраняется риск поражения личного состава (вторичные ранящие снаряды, рикошеты и т. д.).</li>
+          <li><strong>🟢 «Зелёная зона»</strong> — условно безопасная зона. В зелёной зоне зачастую и оказывают первую помощь. В данной зоне риск поражения личного состава минимален.</li>
+        </ul>
+        <p><strong>На этом лекция окончена.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win9">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win9">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №9: Правила поставок</h2>
+        <p>Сейчас я прочитаю лекцию на тему — правила ведения материально-технического обеспечения.</p>
+        <h3 class="subhead">Водитель грузовика снабжения обязан:</h3>
+        <ul>
+          <li>Производить своевременные доклады по рации при чрезвычайных происшествиях, нападениях.</li>
+          <li>При докладе указывать точное место происшествия.</li>
+          <li>Не допускать захвата грузовика противником любыми возможными средствами, в том числе ценой собственной жизни.</li>
+          <li>При ведении снабжения иметь полный боекомплект.</li>
+        </ul>
+        <h3 class="subhead">Водителю грузовика снабжения запрещено:</h3>
+        <ul>
+          <li>Отвлекаться от ведения поставок, терять бдительность, находясь за рулём грузовика.</li>
+          <li>В частности, запрещено спать при загруженном грузовике.</li>
+          <li>Самостоятельно менять, выбирать маршрут ведения поставок.</li>
+          <li>Превышать максимально допустимую скорость в населённых пунктах или городе, а также нарушать правила дорожного движения.</li>
+        </ul>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win10">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win10">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №10: Военная техника</h2>
+        <p>Сейчас я прочитаю лекцию на тему — военная техника.</p>
+        <p>На вооружении воинской части состоят такие виды транспорта, как:</p>
+        <ul>
+          <li><strong>Танк Т-80У</strong> — предназначен для отбития крупных нападений на территории части.</li>
+          <li><strong>Aurus Senat</strong> — бронированный лимузин, предназначен для перевозки особо важных лиц.</li>
+          <li><strong>Lada Vesta (ВП)</strong> — предназначена для перевозки состава военной полиции.</li>
+          <li><strong>УАЗ-469</strong> — предназначен для перевозки командного состава части.</li>
+          <li><strong>УАЗ СГР</strong> — полноприводный микроавтобус, который предназначен для передвижения военнослужащих с части до других объектов.</li>
+          <li><strong>УАЗ-3163 «Patriot»</strong> (в двух вариантах: обычный и для Военной полиции) — полноприводный автомобиль повышенной проходимости, который предназначен для патрулирования окрестности Батырево, а также предназначен для специального подразделения ВП.</li>
+          <li><strong>Военный КамАЗ-43118 и Военный Урал-4320</strong> — крупнотоннажные грузовые автомобили, которые предназначены для осуществления поставок в другие государственные ведомства.</li>
+          <li><strong>Volkswagen Multivan T6</strong> — универсальные автомобили, которые предназначены для определённых мероприятий, сборов.</li>
+          <li><strong>ГАЗ «Тигр»</strong> — универсальный бронеавтомобиль, который предназначен для сопровождения и определённых боевых задач и мероприятий.</li>
+          <li><strong>Вертолёт Ка-52 и Вертолёт Ми-26</strong> — предназначены для осуществления поставок воздушным путём, а также отбития крупных нападений.</li>
+          <li><strong>Катер</strong> — предназначен для осуществления поставок, а также передвижения к авианесущему крейсеру.</li>
+          <li><strong>Истребитель «Гидра»</strong> — предназначен для устранения воздушных целей противника, а также нарушителей воздушного пространства воинской части.</li>
+        </ul>
+        <p>Хотел бы напомнить, что технику воинской части запрещено брать и использовать в личных целях.</p>
+        <p>Прежде чем взять и уехать с части — вы должны спросить разрешения у старших по званию.</p>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="win11">
+    <div class="window-inner">
+      <button class="back-btn" data-close="win11">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Лекция №11 Правила задержания</h2>
+        <p>Здравия желаю! Сейчас будет проведена лекция на тему правил задержания.</p>
+        <p>Для начала хотелось бы напомнить Вам, что задерживать Вы можете не всех и не всегда.</p>
+        <p>Основанием для задержания на территории военных объектов для передачи сотрудникам МВД является Федеральный закон № 3 «О служебных и охраняемых территориях».</p>
+        <p>Хотелось бы подметить, что вы не обязаны говорить основание так: «Задержаны были на основании Главы 1, статьи 1, части 1, пункта 1» — вы можете сказать просто: «Задержаны были на основании ФЗ № 3».</p>
+        <p>С гражданскими, проникшими на территорию военного объекта, мы поговорили. Теперь поговорим о задержании военнослужащих.</p>
+        <p>Вы не имеете права задержать военнослужащего за нарушение того же самого внутреннего устава организации — этим занимается военная полиция. Но есть исключения, которые тоже прописаны в Федеральном законе № 7 «О Вооружённых Силах и военной службе».</p>
+        <p>Эти примеры следующие: вы можете задержать сотрудника за особо тяжкое нарушение против военной службы. Например, оскорбление военнослужащего.</p>
+        <h3 class="subhead">Статья 40 Уголовно-процессуального кодекса</h3>
+        <p>Данная статья гласит о порядке задержания лица правомочным лицом. Задержание лица производится в следующей последовательности:</p>
+        <ol>
+          <li>Использовать специальные средства при необходимости.</li>
+          <li>Представиться, назвав своё звание и фамилию.</li>
+          <li>По требованию задержанного предъявить документ, удостоверяющий служебное положение, нашивку, жетон, служебный бейджик либо иной идентификационный знак, подтверждающий принадлежность к правоохранительным органам.</li>
+          <li>Назвать основания и причины задержания.</li>
+          <li>Осуществить личный досмотр, если таковой требуется.</li>
+          <li>Произвести отождествление личности задержанного и проверку на принадлежность задержанного к государственным органам.</li>
+          <li>Разъяснить права задержанного.</li>
+          <li>Доставить задержанного в территориальный орган.</li>
+          <li>Произвести иные следственные действия по необходимости.</li>
+        </ol>
+        <h3 class="subhead">Статья 43 Уголовно-процессуального кодекса — субъекты задержания</h3>
+        <p>Субъектами задержания являются:</p>
+        <ol>
+          <li>Сотрудник либо сотрудники правоохранительных органов при исполнении, которые осуществляют задержание.</li>
+          <li>Задержанный, в отношении которого проводится задержание.</li>
+          <li>Сотрудники/сотрудник ФСБ для слежки за правомерными или неправомерными действиями сотрудника правоохранительных органов/военнослужащего.</li>
+        </ol>
+        <p><strong>На этом наша лекция подошла к концу.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="winLaws">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winLaws">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Ссылки на нормативно-правовые акты</h2>
+        <div class="law-links">
+          <a class="law-link" href="https://forum.amazing-online.com/threads/federal-noye-postanovleniye-ob-uregulirovanii-organizatsionnykh-i-distsiplinarnykh-voprosov-v-gosudarstvennykh-strukturakh-i-uchrezhdeniyakh-n1-fp.1082244/" target="_blank" rel="noopener">Федеральное постановление «Об урегулировании организационных и дисциплинарных вопросов в государственных структурах и учреждениях» № 1-ФП</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/ugolovno-protsessual-nyi-kodeks.1082131/" target="_blank" rel="noopener">Уголовно-процессуальный кодекс</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/trudovoi-kodeks.1082124/" target="_blank" rel="noopener">Трудовой кодекс</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/federal-nyi-zakon-o-vertikali-vlasti-n8-fz.1082115/" target="_blank" rel="noopener">Федеральный закон «О вертикали власти» № 8-ФЗ</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/ugolovnyi-kodeks-ot-12-12-2026-n-5-fz.1181617/" target="_blank" rel="noopener">«Уголовный кодекс» от 12.12.2026 № 5-ФЗ</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/kodeks-ob-administrativnykh-pravonarusheniyakh-ot-12-12-2026-n-4-fz.1181762/" target="_blank" rel="noopener">«Кодекс об административных правонарушениях» от 12.12.2026 № 4-ФЗ</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/konstitutsiya.1173861/" target="_blank" rel="noopener">Конституция</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/federal-nyi-zakon-o-vooruzhennykh-silakh-i-voyennoi-sluzhbe-ot-06-11-2026-n-7-fz.1182461/" target="_blank" rel="noopener">Федеральный закон «О Вооружённых Силах и военной службе» от 06.11.2026 № 7-ФЗ</a>
+          <a class="law-link" href="https://forum.amazing-online.com/threads/federal-nyi-zakon-ob-oruzhii-ot-27-09-2026-n-2-fz.1174460/" target="_blank" rel="noopener">Федеральный закон «Об оружии» от 27.09.2026 № 2-ФЗ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="winKmbList">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winKmbList">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Курс молодого бойца</h2>
+        <div class="notice">Всё нижеперечисленное внизу идёт по последовательности</div>
+        <button class="sub-btn" data-open="winKmb1">1. Вводная лекция</button>
+        <button class="sub-btn" data-open="winKmb2">2. Тестовая часть КМБ</button>
+        <div class="kmb-note">Примечание: без вводной лекции КМБ рядовой в реестре не будет засчитан.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="winKmb1">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winKmb1">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>1. Вводная лекция</h2>
+        <p>Здравия желаю! Вы прибыли в воинскую часть номер 9170174. Ваше звание на данный момент — Рядовой, это первый порядковый ранг.</p>
+        <p>Чтобы получить очередное воинское звание «Ефрейтор», Вам нужно пройти курс молодого бойца. В 1-ю часть КМБ входит вводная лекция, которую Вы в данный момент слушаете, а во 2-ю часть входят вопросы по проведённой мною вводной лекции.</p>
+        <p>В воинской части всего 17 следующих порядковых рангов:</p>
+        <ol>
+          <li>Рядовой</li>
+          <li>Ефрейтор</li>
+          <li>Младший сержант</li>
+          <li>Сержант</li>
+          <li>Старший сержант</li>
+          <li>Старшина</li>
+          <li>Прапорщик</li>
+          <li>Старший прапорщик</li>
+          <li>Лейтенант</li>
+          <li>Старший лейтенант</li>
+          <li>Капитан</li>
+          <li>Майор</li>
+          <li>Подполковник</li>
+          <li>Полковник</li>
+          <li>Генерал-майор</li>
+          <li>Генерал-лейтенант</li>
+          <li>Генерал-полковник</li>
+        </ol>
+        <p>В нашей части присутствуют следующие подразделения, их 5:</p>
+        <ol>
+          <li>РМТО — рота материально-технического обеспечения</li>
+          <li>ВУЦ — Военно-учебный центр</li>
+          <li>ДШР — Десантно-штурмовая рота</li>
+          <li>ВП — Военная полиция</li>
+          <li>ПМБ — подразделение морского базирования</li>
+        </ol>
+        <p>Теперь — про ваши основные запреты как военнослужащего:</p>
+        <ol>
+          <li>Покидать воинскую часть за пределы КПП. Возможность покидать её даёт вам звание Старшина — это 6-й порядковый ранг. Покидать часть вы можете только после окончания рабочего дня: в рабочие дни — с 9 часов вечера до 10 часов утра, а в выходные — с 8 часов вечера до 10 часов утра. Также вы можете покидать воинскую часть во время перерыва — он у нас с 1 часа дня до 2 часов. Кроме того, вы можете запросить отгул у руководящего состава.</li>
+          <li>Запрещено нарушать какие-либо законодательные акты.</li>
+          <li>Запрещено нарушать приказы командира нижегородского военного гарнизона, прописанные на государственном портале.</li>
+          <li>Запрещено ношение медицинской маски, кроме специальных операций.</li>
+          <li>Запрещено использование личного транспортного средства.</li>
+        </ol>
+        <p>Вы как военнослужащий работаете по двум основным нормативно-правовым актам:</p>
+        <ol>
+          <li>Федеральный закон № 7 «О Вооружённых Силах и военной службе».</li>
+          <li>Федеральный закон № 3 «О служебных и охраняемых территориях».</li>
+          <li>И ещё один законодательный акт — «Внутренний устав организации», он более информационный.</li>
+        </ol>
+        <p>Теперь давайте перейдём к основам субординации:</p>
+        <ul>
+          <li>«Да» — «Так точно».</li>
+          <li>«Нет» — «Никак нет».</li>
+          <li>«Извините» — «Виноват, исправлюсь».</li>
+          <li>«Можно» — «Разрешите».</li>
+          <li>«Хорошо» — «Есть».</li>
+        </ul>
+        <p>Теперь про формы обращения — мы с вами перейдём к основным:</p>
+        <ol>
+          <li>Как же обратиться за очередным воинским званием? Выполнить приветствие: «Здравия желаю, товарищ гвардии [звание]. Разрешите обратиться, товарищ гвардии [звание]? Обращается [звание] [Фамилия]». После одобрения или отказа: «Разрешите получить очередное воинское звание в связи с пройденным курсом молодого бойца / с одобренным рапортом на государственном портале».</li>
+          <li>Как же обращаться из строя? «Товарищ [звание инициатора строя], разрешите обратиться из строя. Обращается гвардии [ваше звание] [Фамилия]».</li>
+        </ol>
+        <p>Теперь пройдёмся по докладам в рацию. При патрулировании (рация будет доступна Вам после повышения до Ефрейтора) вы докладываете так:</p>
+        <ol>
+          <li>Докладывает: Фамилия. Начал патруль, вид патруля — «[вид патруля]». Напарник: Фамилия.</li>
+          <li>Докладывает: Фамилия. Продолжаю патруль по виду «[вид патруля]». Напарник: Фамилия.</li>
+          <li>Докладывает: Фамилия. Закончил патруль по виду «[вид патруля]». Напарник: Фамилия.</li>
+        </ol>
+        <p>У нас есть 2 вида патруля: городской и межгородской.</p>
+        <p>Доклады при нахождении на постах:</p>
+        <ol>
+          <li>Докладывает: Фамилия. Заступил на пост «[название поста]». Состав: «хх». Состояние: «хх».</li>
+          <li>Докладывает: Фамилия. Нахожусь на посту «[название поста]». Состав: «хх». Состояние: «хх».</li>
+          <li>Докладывает: Фамилия. Покинул пост «[название поста]». Состав: «хх». Состояние: «хх».</li>
+        </ol>
+        <p>Состояний у нас 2: стабильное и ЧС.</p>
+        <p>Доклады при поставочных мероприятиях:</p>
+        <ol>
+          <li>Докладывает: Фамилия. Начал оказывать содействие в поставочных мероприятиях.</li>
+        </ol>
+        <p>С самого начала 2-й части КМБ Вам нужно будет прочитать присягу:</p>
+        <p><em>«Я, (фамилия, имя, отчество), торжественно присягаю на верность своему Отечеству. Клянусь свято соблюдать Конституцию, строго выполнять требования воинских уставов, приказы командиров и начальников. Клянусь достойно исполнять воинский долг, мужественно защищать свободу, независимость и конституционный строй России, народ и Отечество».</em></p>
+        <p>Если вы это не запомнили — можете прочитать в информационном разделе нашей части на государственном портале.</p>
+        <p><strong>На этом наша вводная лекция закончена! Я надеюсь, вы внимательно слушали, так как вопросы будут задаваться именно по данной лекции.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="winKmb2">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winKmb2">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>2. Тестовая часть КМБ</h2>
+        <p>Вам как инструктору ВУЦ даны следующие вопросы. Каждый вопрос — это какое-то количество баллов. Вы обязаны посчитать количество правильных ответов и количество баллов; ниже будет прописана система оценивания.</p>
+        <ol>
+          <li>Присяга. Правильный текст присяги: «Я, (фамилия, имя, отчество), торжественно присягаю на верность своему Отечеству. Клянусь свято соблюдать Конституцию, строго выполнять требования воинских уставов, приказы командиров и начальников. Клянусь достойно исполнять воинский долг, мужественно защищать свободу, независимость и конституционный строй России, народ и Отечество». Присяга не оценивается.</li>
+          <li>Назовите номер нашей части. — 1 балл.</li>
+          <li>Назовите все воинские звания в нашей части. — 2 балла.</li>
+          <li>Назовите все подразделения в нашей части. — 1 балл.</li>
+          <li>Назовите минимум 3 ваших основных запрета как военнослужащего. — 2 балла.</li>
+          <li>По каким нормативно-правовым актам Вы как военнослужащий работаете? — 1 балл.</li>
+          <li>«Я Вам говорю слово, которое вы говорили на гражданке, а Вы мне — замену по субординации»: да, нет, извините, можно, хорошо. — 2 балла.</li>
+          <li>Как Вы обратитесь к руководящему составу, например, к полковнику, за очередным званием? — 1 балл.</li>
+          <li>Как вы обратитесь из строя? — 1 балл.</li>
+          <li>Как вы докладываете в рацию при патрулировании? Скажите 3 доклада: начало, продолжение, конец. — 2 балла.</li>
+          <li>Как вы докладываете в рацию при дежурстве на посту? Мне нужно начало, продолжение и конец. — 2 балла.</li>
+        </ol>
+        <p><strong>Система оценивания:</strong></p>
+        <div class="score-table">
+          <div class="score-row"><span>15 баллов</span><span>отлично (сдал)</span></div>
+          <div class="score-row"><span>от 9 до 14</span><span>хорошо (сдал)</span></div>
+          <div class="score-row"><span>от 1 до 8</span><span>плохо (не сдал)</span></div>
+        </div>
+        <p>Вам как инструктору необходимо запомнить баллы рядового.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window-page" id="winPrizyv">
+    <div class="window-inner">
+      <button class="back-btn" data-close="winPrizyv">← Назад</button>
+      <div class="card">
+        <h2><span class="dot"></span>Порядок проведения призывов на военную службу</h2>
+        <h3 class="subhead">Отборочный этап</h3>
+        <p>Рассказ о себе: фамилия, имя, отчество, возраст, род занятий, образование. Установление личности призывника, проверка паспорта, лицензии.</p>
+        <p><strong>Обязательные критерии:</strong> 3 уровень, 75 законопослушности, установленная дата и место рождения в документах, наличие прав категории «C» (права категории «B» и лицензия на оружие — не обязательны, их можно получить позже во время службы).</p>
+        <p><strong>Гендерное соответствие:</strong> скин персонажа, никнейм, пол персонажа, голос игрока должны соответствовать друг другу (все мужское, либо все женское), игроки-мужчины — отыгрывают мужского персонажа, игроки-девушки — женских персонажей. Любые несоответствия запрещены. Категорический отказ в приеме в организацию.</p>
+        <h3 class="subhead">Медицинская комиссия</h3>
+        <ol>
+          <li>Проверка медицинской карты с ролевыми отыгровками.</li>
+          <li>Проверка зрения. Осуществляется посредством отыгровки в /me указания на определенную букву на таблице и вопросом «Какая буква?» (например: /me берет в руку указку, показывает на букву «Ш»).</li>
+          <li>Проверка роста и веса (отыгровками от призывника в /do).</li>
+          <li>Проверка слуха. Осуществляется посредством озвучивания цифр в /w, призывник должен повторить текст точь-в-точь за врачом.</li>
+        </ol>
+        <h3 class="subhead">Основной этап</h3>
+        <p>В основном этапе задаются все вопросы из списка ниже.</p>
+        <p style="text-align:center;"><strong>ПЕРЕЧЕНЬ ОБЯЗАТЕЛЬНЫХ ВОПРОСОВ ПРИЗЫВНИКУ ПРИ ПРОХОЖДЕНИИ ПРИЗЫВА НА СЛУЖБУ В ВООРУЖЕННЫХ СИЛАХ</strong></p>
+        <ol>
+          <li>Что такое Вооруженные силы? Чем занимаются Вооруженные силы?</li>
+          <li>Для чего идете на военную службу, какие планы?</li>
+          <li>Что такое субординация?</li>
+          <li>Являются ли приказы и распоряжения командира, начальника, сотрудника федеральной службы безопасности обязательными для исполнения Вами? В каком случае Вы можете не выполнять их приказы?</li>
+          <li>Считаете ли Вы нормальным стоять на крыше автомобиля?</li>
+          <li>Считаете ли Вы нормальным бегать по дороге, проезжей части?</li>
+          <li>Считаете ли Вы нормальным бегать с постоянным использованием прыжков?</li>
+          <li>Считаете ли Вы нормальным прыгнуть с крыши пятиэтажного дома?</li>
+          <li>Допустимо ли применить огнестрельное оружие без какой-либо причины?</li>
+          <li>Допустимо ли применить огнестрельное оружие по безоружному человеку?</li>
+          <li>Можете ли Вы применить аптечку во время стрельбы по Вам? В каком случае во время боя можно применить аптечку?</li>
+          <li>Допустимо ли применить физическую силу против огнестрельного оружия?</li>
+          <li>Допустимо ли применить огнестрельное оружие в целях необходимой обороны в случае, как Вас бьют кулаками?</li>
+          <li>У Вас произошел конфликт с военнослужащим, что будете делать?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ПАНЕЛЬ АДМИНА ===== -->
+  <div class="admin-bar" id="adminBar">
+    <span class="status" id="adminStatus">Режим редактирования</span>
+    <button class="save-btn" id="saveEdits">Сохранить</button>
+    <button class="reset-btn" id="resetEdits">Сбросить</button>
+    <button class="exit-btn" id="exitEdits">Выйти</button>
+  </div>
+
+  <!-- ===== МОДАЛКА ПАРОЛЯ ===== -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-modal-content">
+      <h3>🔐 Вход для администратора</h3>
+      <input type="password" id="adminPassword" placeholder="Пароль" autocomplete="off">
+      <div class="admin-modal-btns">
+        <button class="ok" id="adminOk">Войти</button>
+        <button class="cancel" id="adminCancel">Отмена</button>
+      </div>
+      <div class="admin-error" id="adminError"></div>
+    </div>
+  </div>
+
+<script>
+  const JSONBIN_KEY = '$2a$10$REJoT2Sl6kvTHii4A6hX1.TmlK5aJL0a9Ro2Tty0Vkukp4VinaXVG';
+  const JSONBIN_BIN = '6b3539d127a63f3294e39a73';
+  const ADMIN_PASSWORD = 'Wlasov9170174';
+
+  const LOCK_KEY = 'admin_lock_until';
+  const ATTEMPTS_KEY = 'admin_attempts';
+  const MAX_ATTEMPTS = 5;
+  const LOCK_MINUTES = 10;
+
+  function isLocked(){
+    const until = parseInt(localStorage.getItem(LOCK_KEY) || '0', 10);
+    return Date.now() < until;
+  }
+  function getLockRemaining(){
+    const until = parseInt(localStorage.getItem(LOCK_KEY) || '0', 10);
+    return Math.ceil((until - Date.now()) / 60000);
+  }
+  function registerFailedAttempt(){
+    const a = parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10) + 1;
+    localStorage.setItem(ATTEMPTS_KEY, String(a));
+    if(a >= MAX_ATTEMPTS){
+      localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_MINUTES * 60 * 1000));
+      localStorage.setItem(ATTEMPTS_KEY, '0');
+      return true;
+    }
+    return false;
+  }
+  function resetAttempts(){
+    localStorage.removeItem(ATTEMPTS_KEY);
+    localStorage.removeItem(LOCK_KEY);
+  }
+
+  function setCloudStatus(text, show=true){
+    const el = document.getElementById('cloudStatus');
+    el.textContent = text;
+    el.classList.toggle('show', show);
+    if(show) setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  function getEditableElements(){
+    const SELECTORS = 'h1, h2, h3, p, li, .notice, .kmb-note, .subhead, .disclaimer, .main-signature, .author-signature, .sub-btn, .main-btn, .law-link, .small, .sub, .big, .banner-text';
+    const els = [];
+    document.querySelectorAll(SELECTORS).forEach(el => {
+      if(el.querySelector('button, a')) return;
+      if(el.closest('.admin-bar, .admin-modal')) return;
+      if(el.id === 'bigNumber') return;
+      els.push(el);
+    });
+    return els;
+  }
+
+  function assignKeys(){
+    const els = getEditableElements();
+    els.forEach((el, i) => {
+      if(!el.dataset.editKey){
+        el.dataset.editKey = 'k_' + i + '_' + Math.random().toString(36).slice(2, 7);
+      }
+    });
+  }
+
+  async function loadFromCloud(){
+    try{
+      setCloudStatus('Загрузка из облака...');
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}/latest`, {
+        headers: { 'X-Master-Key': JSONBIN_KEY }
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const data = json.record || {};
+      applyCloudEdits(data);
+      setCloudStatus('Загружено из облака ✓');
+    }catch(e){
+      console.error('Ошибка загрузки из облака:', e);
+      setCloudStatus('Ошибка загрузки: ' + e.message);
+    }
+  }
+
+  function applyCloudEdits(data){
+    if(!data || typeof data !== 'object') return;
+    Object.entries(data).forEach(([key, html]) => {
+      const el = document.querySelector(`[data-edit-key="${key}"]`);
+      if(el) el.innerHTML = html;
+    });
+  }
+
+  async function saveToCloud(){
+    const els = getEditableElements();
+    const data = {};
+    els.forEach(el => {
+      if(el.dataset.editKey) data[el.dataset.editKey] = el.innerHTML;
+    });
+    try{
+      setCloudStatus('Сохранение в облако...');
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': JSONBIN_KEY
+        },
+        body: JSON.stringify(data)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      setCloudStatus('Сохранено в облако ✓');
+      document.getElementById('adminStatus').textContent = 'Сохранено в облако ✓';
+      document.getElementById('adminStatus').classList.add('saved');
+      setTimeout(() => {
+        document.getElementById('adminStatus').textContent = 'Режим редактирования';
+        document.getElementById('adminStatus').classList.remove('saved');
+      }, 2000);
+    }catch(e){
+      console.error('Ошибка сохранения:', e);
+      setCloudStatus('Ошибка сохранения: ' + e.message);
+    }
+  }
+
+  window.addEventListener('load', async () => {
+    assignKeys();
+    await loadFromCloud();
+  });
+
+  let editing = false;
+
+  const modal = document.getElementById('adminModal');
+  const passInput = document.getElementById('adminPassword');
+  const errEl = document.getElementById('adminError');
+  const adminBar = document.getElementById('adminBar');
+  const adminStatus = document.getElementById('adminStatus');
+  const adminFab = document.getElementById('adminFab');
+
+  adminFab.addEventListener('click', () => {
+    if(editing) exitEditMode();
+    else openModal();
+  });
+
+  function openModal(){
+    if(isLocked()){
+      const m = getLockRemaining();
+      errEl.textContent = `Заблокировано на ${m} мин.`;
+      modal.classList.add('show');
+      passInput.disabled = true;
+      setTimeout(() => { modal.classList.remove('show'); passInput.disabled = false; }, 2000);
+      return;
+    }
+    modal.classList.add('show');
+    passInput.value = '';
+    errEl.textContent = '';
+    passInput.disabled = false;
+    setTimeout(() => passInput.focus(), 100);
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+
+  document.getElementById('adminCancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+  document.getElementById('adminOk').addEventListener('click', () => {
+    if(isLocked()){
+      errEl.textContent = 'Заблокировано';
+      return;
+    }
+    if(passInput.value === ADMIN_PASSWORD){
+      resetAttempts();
+      closeModal();
+      enterEditMode();
+    } else {
+      const locked = registerFailedAttempt();
+      if(locked){
+        errEl.textContent = `Неверный пароль. Вход заблокирован на ${LOCK_MINUTES} мин.`;
+      } else {
+        const left = MAX_ATTEMPTS - parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10);
+        errEl.textContent = `Неверный пароль. Осталось попыток: ${left}`;
+      }
+      passInput.value = '';
+    }
+  });
+  passInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') document.getElementById('adminOk').click();
+  });
+
+  function enterEditMode(){
+    editing = true;
+    document.body.classList.add('editing');
+    adminBar.classList.add('show');
+    adminFab.classList.add('active');
+    document.querySelectorAll('[data-edit-key]').forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+    });
+  }
+  function exitEditMode(){
+    editing = false;
+    document.body.classList.remove('editing');
+    adminBar.classList.remove('show');
+    adminFab.classList.remove('active');
+    document.querySelectorAll('[data-edit-key]').forEach(el => {
+      el.removeAttribute('contenteditable');
+    });
+  }
+
+  document.getElementById('saveEdits').addEventListener('click', saveToCloud);
+  document.getElementById('resetEdits').addEventListener('click', () => {
+    if(!confirm('Сбросить все правки в облаке? Это уберёт изменения у всех.')) return;
+    fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': JSONBIN_KEY
+      },
+      body: JSON.stringify({})
+    }).then(() => {
+      setCloudStatus('Сброшено ✓');
+      location.reload();
+    }).catch(e => {
+      setCloudStatus('Ошибка сброса: ' + e.message);
+    });
+  });
+  document.getElementById('exitEdits').addEventListener('click', exitEditMode);
+
+  (function(){
+    const el = document.getElementById('bigNumber');
+    if(!el) return;
+    const text = el.textContent;
+    el.textContent = '';
+    [...text].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = ch;
+      span.style.animationDelay = (0.3 + i * 0.06) + 's';
+      el.appendChild(span);
+    });
+  })();
+
+  const buttons = {
+    lecturesBtn: 'winList',
+    kmbBtn: 'winKmbList',
+    prizyvBtn: 'winPrizyv',
+    lawsBtn: 'winLaws'
+  };
+  Object.entries(buttons).forEach(([btnId, winId]) => {
+    document.getElementById(btnId).addEventListener('click', () => openWin(winId));
+  });
+
+  function openWin(id){
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWin(id){
+    document.getElementById(id).classList.remove('open');
+    setTimeout(() => {
+      if(!document.querySelector('.window-page.open')){
+        document.body.style.overflow = '';
+      }
+    }, 300);
+  }
+
+  document.querySelectorAll('[data-open]').forEach(btn => {
+    btn.addEventListener('click', () => openWin(btn.dataset.open));
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeWin(btn.dataset.close));
+  });
+
+  const progress = document.getElementById('progress');
+  let scrollRaf = false;
+  window.addEventListener('scroll', () => {
+    if (scrollRaf) return;
+    scrollRaf = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 || 0;
+      progress.style.width = scrolled + '%';
+      scrollRaf = false;
+    });
+  }, {passive:true});
+
+  let audioCtx = null;
+  function playClickSound(){
+    try{
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(380, now);
+      osc.frequency.exponentialRampToValueAtTime(200, now + 0.12);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }catch(e){}
+  }
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', playClickSound);
+  });
+</script>
+</body>
+</html>
